@@ -2,12 +2,29 @@
 from pathlib import Path
 import hashlib,io,json,struct,sys,argparse
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'tools/predict-libs'))
-from elftools.elf.elffile import ELFFile
 SITE=0xffffffc002e2e7dc
 OPS=0xffffffc0096ffc38
 TEMPLATE_SHA256='788c06e5a7cc112c27fe54e9463ca18ea79ae878c98dc5b72058479948345297'
+def verify_kernel_arm64(code_bytes):
+    assert len(code_bytes) and len(code_bytes)%4==0,'Invalid ARM64 .text length'
+    for off in range(0,len(code_bytes),4):
+        insn=struct.unpack_from('<I',code_bytes,off)[0]
+        if ((insn>>25)&0x7)==0x7 or (((insn>>25)&0x5)==0x4 and ((insn>>26)&1)==1):
+            raise ValueError(f'Forbidden FP/SIMD opcode in kernel helper at {off:#x}: {insn:#010x}')
+        if (insn>>26) in (0x05,0x25) or (insn&0xff000010) in (0x54000000,0x54000010) or (insn>>24)==0xd4:continue
+        if (insn&0xfffff000) in (0xd5032000,0xd5033000) or (insn&0xfff8f000)==0xd5004000:continue
+        if (insn>>25)==0x6b:
+            if ((insn>>5)&0x1f)==18:raise ValueError(f'Forbidden x18 branch target at {off:#x}: {insn:#010x}')
+            continue
+        used={insn&0x1f}
+        if ((insn>>23)&0x3f)!=0x25 and ((insn>>24)&0x7f) not in (0x34,0x35,0x36,0x37) and ((insn>>24)&0x1f)!=0x10:
+            used.add((insn>>5)&0x1f)
+            if ((insn>>25)&0x1f) in (0x14,0x16) or ((insn>>24)&0x1f)==0x1b:used.add((insn>>10)&0x1f)
+            if ((insn>>24)&0x0f) in (0x0a,0x0b) or ((insn>>24)&0x1f)==0x1b:used.add((insn>>16)&0x1f)
+        if 18 in used:raise ValueError(f'Forbidden x18 Shadow Call Stack clobber in kernel helper at {off:#x}: {insn:#010x} (compile with -ffixed-x18)')
 def build(input_file,output_directory):
+    sys.path.insert(0,str(ROOT/'tools/predict-libs'))
+    from elftools.elf.elffile import ELFFile
     TEMPLATE=Path(input_file);D=Path(output_directory)
     if hashlib.sha256(TEMPLATE.read_bytes()).hexdigest()!=TEMPLATE_SHA256:raise ValueError('Unsupported original module; no device write')
     D.mkdir(parents=True,exist_ok=True)
@@ -29,6 +46,7 @@ def build(input_file,output_directory):
     symbol('mi_cfg',cfg,0,448);symbol('mi_hook',ids['.text'],hook_offset,len(hook),2);symbol('mi_return',0xfff1,SITE+4)
     post_offset=0x600;post=code.get_section_by_name('.mi_post').data()
     helper_offset=0x1000;helper_code=helper.get_section_by_name('.text').data()
+    verify_kernel_arm64(helper_code)
     symbol('mi_post',ids['.text'],post_offset,len(post),2);symbol('mi_post_return',0xfff1,0xffffffc002e2ee30)
     native_offset=0x800;native_code=code.get_section_by_name('.mi_native').data()
     symbol('mi_native_gate',ids['.text'],native_offset,len(native_code),2);symbol('mi_native_return',0xfff1,0xffffffc002e2f45c)

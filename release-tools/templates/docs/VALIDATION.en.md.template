@@ -2,6 +2,13 @@
 
 [中文](VALIDATION.zh-CN.md) · [Release method](RELEASING.en.md)
 
+## 2026-12-19: 0.9.30-public-preview.1 critical fix for kernel x18 Shadow Call Stack
+
+- Fixed `resources/preparation/oem-budget.o` where `aarch64-freestanding-none` ignored `-ffixed-x18` and emitted `x18` writes in `mi_budget_post` and `mi_remove`, corrupting the Android 14 ARM64 GKI Shadow Call Stack pointer and triggering a kernel panic (green-screen freeze and watchdog reboot) when `mi-oem-runtime.ko` loaded ~5 minutes after cold boot.
+- Rebuilt `oem-budget.o` with `-target aarch64-linux-android -ffixed-x18` (`+reserve-x18`) and refreshed the 32-slot relocation manifest and `mi-budget-prepare`. The generated 135,616-byte `mi-oem-runtime.ko` matches the verified 0.9.30 private reference module byte-for-byte with zero `x18` or FP/SIMD instructions.
+- Added `verify_kernel_arm64()` in `scripts/build_local_oem.py` plus static ELF and Unicorn per-instruction `x18` sentinel tests in `tests/test_hdr_mapping.py`. Python model/workflow regressions now pass **198/198**, alongside **13/13** public-contract, **9/9** documentation and JavaScript coupling/UI checks.
+- Verified on REDMI Monitor G Pro 32U 2026 hardware across the 5-minute `misight` activation threshold (`module_loaded=true`, `running=true`, `hdr_active=1`, `selinux=Enforcing`, 7,948+ continuous frames with zero crash or disconnect). Conservative `boot_verified=false`, 27U inference limits and electrical/thermal/lifetime disclaimers remain unchanged.
+
 ## 2026-11-14: migration from private 0.9.30
 
 - Retains HDR mapping, A/B, existing-backup discovery, warm fitting caches and startup error classification. The independent bridge, owner-local preparation, dimming-only scope, numeric palettes and clean defaults remain. Original private files are not modified.

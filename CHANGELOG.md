@@ -1,3 +1,11 @@
+# 0.9.30-public-preview.1 · 紧急修复 / Critical fix
+
+- 紧急修复公开版本机生成的预算内核模块（`oem-budget.o`）在 `aarch64-freestanding-none` 编译目标下忽略 `-ffixed-x18` 的问题：改用 `-target aarch64-linux-android -ffixed-x18`（`+reserve-x18`）重新构建，消除全部 `x18` 影子调用栈（Shadow Call Stack）寄存器写入，修复冷启动约 5 分钟 `misight` 就绪加载模块后触发内核中断崩溃（绿屏卡死并自动重启）的严重缺陷。
+- 在 `scripts/build_local_oem.py` 与 `tests/test_hdr_mapping.py` 增加 ARM64 内核 `x18` 及 FP/SIMD 指令静态门禁与 Unicorn 逐指令监控回归测试；生成的 `mi-oem-runtime.ko`（`135616` 字节）与已验收的 0.9.30 参考模块逐字节一致，并在 32U 实机跨过 5 分钟唤醒节点连续稳定运行核验通过。
+- 已升级旧版 `0.9.30-public-preview` 的用户：解压本修订版连接显示器后（若开启过“保存到显示器”，请在开机前 4 分钟内重新点击一次“保存到显示器”或“移除永久方案”），即可自动重建本地缓存并替换设备上的旧模块。旧版本标签与附件保留，本修订设为 Latest。
+
+Critical fix for `resources/preparation/oem-budget.o` where `aarch64-freestanding-none` ignored `-ffixed-x18` and clobbered Android 14 ARM64 GKI Shadow Call Stack register `x18`, causing a kernel panic (green-screen freeze and watchdog reboot) when `mi-oem-runtime.ko` loaded ~5 minutes after a cold boot. Rebuilt with `-target aarch64-linux-android -ffixed-x18` (`+reserve-x18`), matching the verified 135,616-byte 0.9.30 reference module byte-for-byte, guarded by static ELF and Unicorn `x18` sentinel tests, and verified on 32U hardware past the 5-minute `misight` activation point. Users who previously saved a permanent on-monitor scheme with `0.9.30-public-preview` should connect within the first 4 minutes after boot and click Save to monitor (or Remove permanent scheme) once to replace the on-device module. Published as Latest; previous releases remain retained.
+
 # 0.9.30-public-preview
 
 - 同步自用 0.9.30：预算/累计 ABL 与 11 项原厂 HDR 能力联动，读回显示 P0 与生效状态；保留恢复、失联和模式边界。

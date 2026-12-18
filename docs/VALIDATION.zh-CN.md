@@ -1,6 +1,13 @@
-# 验证记录 · 0.9.30-public-preview
+# 验证记录 · 0.9.30-public-preview.1
 
 [English](VALIDATION.en.md) · [发布方法](RELEASING.zh-CN.md)
+
+## 2026-12-19：0.9.30-public-preview.1 内核 x18 影子调用栈紧急修复
+
+- 定位并修复 `0.9.30-public-preview` 中 `resources/preparation/oem-budget.o` 由 `aarch64-freestanding-none` 目标编译时忽略 `-ffixed-x18`、在 `mi_budget_post` 与 `mi_remove` 中改写 Android 14 ARM64 GKI 内核影子调用栈寄存器 `x18` 的缺陷（冷启动约 5 分钟 `misight` 就绪并加载模块后，硬件中断入口读取被污染的 `x18` 导致绿屏死机与看门狗重启）。
+- 改用 `-target aarch64-linux-android -ffixed-x18`（`+reserve-x18`）重新构建 `oem-budget.o` 并更新 32 槽位地址清单与 `mi-budget-prepare`；生成的 `135,616` 字节 `mi-oem-runtime.ko` 与已验收的 0.9.30 自用参考模块逐字节一致，可执行段 `x18` 与 FP/SIMD 指令均为 0。
+- 在 `scripts/build_local_oem.py` 增加 `verify_kernel_arm64()` 机器码硬门禁，在 `tests/test_hdr_mapping.py` 增加静态 ELF 检查与 Unicorn 逐指令 `x18` 哨兵监控；Python 模型与工作流回归更新为 **198/198** 通过，公开契约 **13/13**、文档 **9/9**、JavaScript 联动与界面检查通过。
+- REDMI 显示器 G Pro 32U 2026 实机覆盖保存后跨过开机 5 分钟 `misight` 唤醒节点：新 `boot_id` 下 `module_loaded=true`、`running=true`、`hdr_active=1`、`selinux=Enforcing`，连续运行 7,948+ 帧无绿屏、无断连。独立无干扰冷启动全流程验收标签仍保守维持 `boot_verified=false`，27U 与电气/温升/寿命边界不变。
 
 ## 2026-11-14：从自用 0.9.30 迁移
 

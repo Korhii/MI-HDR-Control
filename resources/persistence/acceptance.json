@@ -7,12 +7,12 @@
   "component_sha256": {
     "tools/MIHDRRuntime.jar": "7559fa4d19e73a5faab99dc4f06547ccabc3e29f06fc9d71d41ac4287301655b",
     "tools/libmi-persistence.so": "81ccc0853c33497c8dad018302a8103a422ff95e7a905973917a96734840fe92",
-    "tools/mi-budget-prepare": "5f6702101080200eebf36fe00894ac72b6b4a11538a28375647a03f72c080151",
+    "tools/mi-budget-prepare": "10a1233ea386bbe7da3d27fbf6abf2d98f73e047e2ce1c6b8ccb159aef417f6a",
     "resources/persistence/boot.sh": "4f1cbc0b8ae520317920b2c23de8d5d746f2324a66d152ac96332239b78cea88",
     "resources/persistence/boot-root.sh": "556e64684cac5c52ed049584dc0fc7074b0188f655152103bdece5f4ba8067e3",
     "resources/persistence/start.sh": "ddfc18f5d2fe6182fdf73c6fe6945610522b2f5896f0c774ef1c804e038cbfda",
     "tools/mi-hdr-persistence.apk": "b98b99f3f3a6932bf82e4250d5dfc2fc195dbd9f36a05dd1b8c568df51c2fe2b",
-    "tools/mi-oem-runtime.ko": "5282f980e563741f22f82421c6f625243099db25ca45affd4356f96a1d4a3163"
+    "tools/mi-oem-runtime.ko": "38dcf798b66ae10202ddc8e9664c3d5723d167f6bd627b0d533780c3bf36a226"
   },
   "reason": "本次为无桌面改造的公开组件；尚未对这组完整公开组件重新进行开机验收。",
   "private_reference": {

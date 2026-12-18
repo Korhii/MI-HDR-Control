@@ -13,3 +13,10 @@ The native Windows frontend builds with Visual Studio x64 C++ tools using `scrip
 Do not regenerate Android signing keys for an update without a tested ownership/signature migration. Private signing keys are never included.
 
 Event helpers are in `scripts/persistence-native/events/`; the service-argument helper is `scripts/mi_service_call_args.c`. Native debug-path sanitization is recorded in `native-build-sanitization.json`; only non-loaded debug strings changed, and all PT_LOAD bytes stayed identical. musl and Zig-runtime notices are included under LICENSES.
+
+Owned HDR revision 2 kernel helper object `resources/preparation/oem-budget.o` builds from `scripts/oem_native_budget.c` with Zig 0.17.1 targeting Android ARM64 so `x18` (Android GKI Shadow Call Stack) and FP/SIMD registers stay strictly reserved (`aarch64-freestanding-none` ignores `-ffixed-x18` and must not be used):
+
+```sh
+zig cc -target aarch64-linux-android -O2 -g0 -ffreestanding -fno-stack-protector -fno-pic -mgeneral-regs-only -ffixed-x18 -Xclang -target-feature -Xclang +reserve-x18 -fno-asynchronous-unwind-tables -fno-unwind-tables -c scripts/oem_native_budget.c -o resources/preparation/oem-budget.o
+zig cc -target aarch64-linux-musl -static -O2 -s -Wl,--build-id=none scripts/prepare_budget_module.c -o tools/mi-budget-prepare
+```

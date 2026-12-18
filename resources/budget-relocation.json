@@ -1,197 +1,197 @@
 {
   "schema": "mi-hdr-module-addresses-v2",
   "module": "mi_oemabl",
-  "bytes": 135680,
-  "sha256": "5282f980e563741f22f82421c6f625243099db25ca45affd4356f96a1d4a3163",
+  "bytes": 135616,
+  "sha256": "38dcf798b66ae10202ddc8e9664c3d5723d167f6bd627b0d533780c3bf36a226",
   "entries": [
     {
-      "offset": 103600,
+      "offset": 103576,
       "region": "text",
       "addend": 194524,
       "expected": 18446743798880069596
     },
     {
-      "offset": 103608,
+      "offset": 103584,
       "region": "text",
       "addend": 196140,
       "expected": 18446743798880071212
     },
     {
-      "offset": 103616,
+      "offset": 103592,
       "region": "text",
       "addend": 197720,
       "expected": 18446743798880072792
     },
     {
-      "offset": 103696,
+      "offset": 103672,
       "region": "text",
       "addend": 194524,
       "expected": 18446743798880069596
     },
     {
-      "offset": 103704,
+      "offset": 103680,
       "region": "text",
       "addend": 196140,
       "expected": 18446743798880071212
     },
     {
-      "offset": 103712,
+      "offset": 103688,
       "region": "text",
       "addend": 197720,
       "expected": 18446743798880072792
     },
     {
-      "offset": 116416,
+      "offset": 116352,
       "region": "text",
       "addend": 194528,
       "expected": 18446743798880069600
     },
     {
-      "offset": 116464,
+      "offset": 116400,
       "region": "text",
       "addend": 196144,
       "expected": 18446743798880071216
     },
     {
-      "offset": 116512,
+      "offset": 116448,
       "region": "text",
       "addend": 197724,
       "expected": 18446743798880072796
     },
     {
-      "offset": 116632,
+      "offset": 116568,
       "region": "hdr_data",
       "addend": 256,
       "expected": 0
     },
     {
-      "offset": 116656,
+      "offset": 116592,
       "region": "hdr_data",
       "addend": 260,
       "expected": 0
     },
     {
-      "offset": 116680,
+      "offset": 116616,
       "region": "hdr_data",
       "addend": 264,
       "expected": 0
     },
     {
-      "offset": 116704,
+      "offset": 116640,
       "region": "hdr_data",
       "addend": 268,
       "expected": 0
     },
     {
-      "offset": 116728,
+      "offset": 116664,
       "region": "hdr_data",
       "addend": 272,
       "expected": 0
     },
     {
-      "offset": 116752,
+      "offset": 116688,
       "region": "hdr_data",
       "addend": 276,
       "expected": 0
     },
     {
-      "offset": 116776,
+      "offset": 116712,
       "region": "hdr_data",
       "addend": 280,
       "expected": 0
     },
     {
-      "offset": 116800,
+      "offset": 116736,
       "region": "hdr_data",
       "addend": 284,
       "expected": 0
     },
     {
-      "offset": 116824,
+      "offset": 116760,
       "region": "hdr_data",
       "addend": 288,
       "expected": 0
     },
     {
-      "offset": 116848,
+      "offset": 116784,
       "region": "hdr_data",
       "addend": 292,
       "expected": 0
     },
     {
-      "offset": 116872,
+      "offset": 116808,
       "region": "hdr_data",
       "addend": 296,
       "expected": 0
     },
     {
-      "offset": 116896,
+      "offset": 116832,
       "region": "hdr_data",
       "addend": 408,
       "expected": 0
     },
     {
-      "offset": 116920,
+      "offset": 116856,
       "region": "hdr_data",
       "addend": 396,
       "expected": 0
     },
     {
-      "offset": 116944,
+      "offset": 116880,
       "region": "hdr_data",
       "addend": 392,
       "expected": 0
     },
     {
-      "offset": 116968,
+      "offset": 116904,
       "region": "hdr_data",
       "addend": 244,
       "expected": 0
     },
     {
-      "offset": 116992,
+      "offset": 116928,
       "region": "hdr_data",
       "addend": 232,
       "expected": 0
     },
     {
-      "offset": 117040,
+      "offset": 116976,
       "region": "data",
       "addend": 456,
       "expected": 18446743798880498216
     },
     {
-      "offset": 117064,
+      "offset": 117000,
       "region": "data",
       "addend": 460,
       "expected": 18446743798880498220
     },
     {
-      "offset": 117088,
+      "offset": 117024,
       "region": "data",
       "addend": 464,
       "expected": 18446743798880498224
     },
     {
-      "offset": 117112,
+      "offset": 117048,
       "region": "data",
       "addend": 468,
       "expected": 18446743798880498228
     },
     {
-      "offset": 122632,
+      "offset": 122568,
       "region": "data",
       "addend": 0,
       "expected": 18446743798880497760
     },
     {
-      "offset": 122640,
+      "offset": 122576,
       "region": "bss",
       "addend": 0,
       "expected": 18446743798880120832
     },
     {
-      "offset": 122656,
+      "offset": 122592,
       "region": "hdr_data",
       "addend": 56,
       "expected": 0

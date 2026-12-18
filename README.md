@@ -6,7 +6,7 @@
 
 ### 小窗口亮度、光晕与持续亮度，按自己的偏好调整。
 
-**Windows 便携工具 · 仅调光 · 0.9.30-public-preview · 实验预览**
+**Windows 便携工具 · 仅调光 · 0.9.30-public-preview.1 · 实验预览**
 
 [English](README.en.md) · [首次使用全流程](docs/guide.zh-CN.md) · [逐模块详解](docs/modules.zh-CN.md) · [算法与研究](docs/RESEARCH.zh-CN.md) · [风险说明](docs/SAFETY.zh-CN.md)
 
@@ -14,10 +14,10 @@
 
 **[下载 Windows 便携包](https://github.com/Korhii/MI-HDR-Control/releases/latest) · [全部版本](https://github.com/Korhii/MI-HDR-Control/releases)**
 
-下载 Releases 中的 `MI-HDR-Control-0.9.30-public-preview-Windows.zip`，完整解压后运行。GitHub 自动生成的 Source code ZIP 用于查看源码，不含完整运行环境。
+下载 Releases 中的 `MI-HDR-Control-0.9.30-public-preview.1-Windows.zip`，完整解压后运行。GitHub 自动生成的 Source code ZIP 用于查看源码，不含完整运行环境。
 
 
-**本次更新：** 统一预算与累计 ABL 自动联动原厂 HDR 映射；保留顶栏 A/B、已有备份恢复，并修复启动后服务与界面错误的分类。[更新记录](CHANGELOG.md) · [A/B 操作](docs/guide.zh-CN.md#comparison)
+**本次更新：** 紧急修复本机生成的预算内核模块（`oem-budget.o`）在冷启动约 5 分钟后改写 Android 14 ARM64 `x18` 影子调用栈寄存器导致绿屏重启的问题；保留统一预算/ABL 与原厂 HDR 映射联动、顶栏 A/B 及已有备份恢复。[更新记录](CHANGELOG.md) · [验证记录](docs/VALIDATION.zh-CN.md)
 
 [![0.9.26 · Dark MONO / 素·黑白 · SF / Alpha](docs/assets/screenshots/app-04-halo.png)](docs/assets/screenshots/app-04-halo.png)
 

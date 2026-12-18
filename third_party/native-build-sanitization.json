@@ -97,15 +97,15 @@
     },
     {
       "path": "tools/mi-budget-prepare",
-      "original_sha256": "5f6702101080200eebf36fe00894ac72b6b4a11538a28375647a03f72c080151",
-      "sha256": "5f6702101080200eebf36fe00894ac72b6b4a11538a28375647a03f72c080151",
+      "original_sha256": "10a1233ea386bbe7da3d27fbf6abf2d98f73e047e2ce1c6b8ccb159aef417f6a",
+      "sha256": "10a1233ea386bbe7da3d27fbf6abf2d98f73e047e2ce1c6b8ccb159aef417f6a",
       "debug_prefixes_redacted": 0,
       "all_loadable_bytes_unchanged": true
     },
     {
       "path": "resources/preparation/oem-budget.o",
-      "original_sha256": "2438a7bca3fe0673069f9ab08f5a38f08c5b76628b2cc9fe8e57ba9aed6e456a",
-      "sha256": "2438a7bca3fe0673069f9ab08f5a38f08c5b76628b2cc9fe8e57ba9aed6e456a",
+      "original_sha256": "084b14ee4c2c9cdd9ba51a3c8164af5b175039e9e6b735dbb8f146ba8c062164",
+      "sha256": "084b14ee4c2c9cdd9ba51a3c8164af5b175039e9e6b735dbb8f146ba8c062164",
       "debug_prefixes_redacted": 0,
       "all_loadable_bytes_unchanged": true
     }

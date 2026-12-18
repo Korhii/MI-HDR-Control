@@ -6,7 +6,7 @@
 
 ### Tune the balance between small highlights, bloom and sustained output.
 
-**Windows portable tool · Dimming only · 0.9.30-public-preview · Experimental preview**
+**Windows portable tool · Dimming only · 0.9.30-public-preview.1 · Experimental preview**
 
 [简体中文](README.md) · [First-use workflow](docs/guide.en.md) · [Module reference](docs/modules.en.md) · [Research](docs/RESEARCH.en.md) · [Safety](docs/SAFETY.en.md)
 
@@ -14,10 +14,10 @@
 
 **[Download Windows portable](https://github.com/Korhii/MI-HDR-Control/releases/latest) · [All releases](https://github.com/Korhii/MI-HDR-Control/releases)**
 
-Download `MI-HDR-Control-0.9.30-public-preview-Windows.zip` from Releases and extract the complete folder. GitHub’s automatic Source code ZIP is for source inspection and does not include the complete runtime.
+Download `MI-HDR-Control-0.9.30-public-preview.1-Windows.zip` from Releases and extract the complete folder. GitHub’s automatic Source code ZIP is for source inspection and does not include the complete runtime.
 
 
-**This update:** budget/ABL-linked factory HDR mapping, retained top-bar A/B and existing-backup recovery, and corrected startup service/UI error reporting. [Changelog](CHANGELOG.md) · [A/B steps](docs/guide.en.md#comparison)
+**This update:** critical fix for `oem-budget.o` clobbering the Android 14 ARM64 `x18` Shadow Call Stack and causing a green-screen reboot ~5 minutes after cold boot; retains budget/ABL-linked factory HDR mapping, top-bar A/B and existing-backup recovery. [Changelog](CHANGELOG.md) · [Validation](docs/VALIDATION.en.md)
 
 [![0.9.26 · Dark MONO / 素·黑白 · SF / Alpha](docs/assets/screenshots/app-04-halo.png)](docs/assets/screenshots/app-04-halo.png)
 

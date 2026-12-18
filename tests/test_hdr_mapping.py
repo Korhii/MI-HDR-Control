@@ -5,6 +5,18 @@ from types import SimpleNamespace
 from unittest.mock import Mock,patch
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'lab'))
+sys.path.insert(0,str(ROOT/'scripts'))
+
+class KernelAbiTests(unittest.TestCase):
+    def test_oem_budget_object_preserves_android_gki_x18_and_general_regs(self):
+        from build_local_oem import verify_kernel_arm64
+        raw=(ROOT/'resources/preparation/oem-budget.o').read_bytes()
+        self.assertEqual(raw[:6],b'\x7fELF\x02\x01')
+        e_shoff,_,_,_,_,e_shentsize,e_shnum,e_shstrndx=struct.unpack_from('<QIHHHHHH',raw,40)
+        sections=[struct.unpack_from('<IIQQQQIIQQ',raw,e_shoff+i*e_shentsize) for i in range(e_shnum)]
+        shstr=raw[sections[e_shstrndx][4]:sections[e_shstrndx][4]+sections[e_shstrndx][5]]
+        text=next(raw[s[4]:s[4]+s[5]] for s in sections if shstr[s[0]:shstr.index(0,s[0])]==b'.text')
+        verify_kernel_arm64(text)
 
 class ProtocolTests(unittest.TestCase):
     def module(self):
@@ -48,13 +60,18 @@ class RuntimeTests(unittest.TestCase):
         sys.path.insert(0,str(ROOT/'tools/predict-libs'))
         import io
         from elftools.elf.elffile import ELFFile
-        from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM
-        from unicorn.arm64_const import UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X4,UC_ARM64_REG_X5,UC_ARM64_REG_X6,UC_ARM64_REG_X30,UC_ARM64_REG_SP
-        self.regs=[UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X4,UC_ARM64_REG_X5,UC_ARM64_REG_X6];self.lr=UC_ARM64_REG_X30;self.sp=UC_ARM64_REG_SP
+        from unicorn import Uc,UC_ARCH_ARM64,UC_MODE_ARM,UC_HOOK_CODE
+        from unicorn.arm64_const import UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X4,UC_ARM64_REG_X5,UC_ARM64_REG_X6,UC_ARM64_REG_X18,UC_ARM64_REG_X30,UC_ARM64_REG_SP
+        self.regs=[UC_ARM64_REG_X0,UC_ARM64_REG_X1,UC_ARM64_REG_X2,UC_ARM64_REG_X3,UC_ARM64_REG_X4,UC_ARM64_REG_X5,UC_ARM64_REG_X6];self.x18=UC_ARM64_REG_X18;self.lr=UC_ARM64_REG_X30;self.sp=UC_ARM64_REG_SP
+        self.scs_sentinel=0xffffffc012345000;self.x18_clobbered_at=None
         elf=ELFFile(io.BytesIO((ROOT/'resources/preparation/oem-budget.o').read_bytes()));text=elf.get_section_by_name('.text').data()
         symbol=next(x for x in elf.get_section_by_name('.symtab').iter_symbols() if x.name=='mi_budget_post')
         self.pc=0x100000+symbol['st_value'];self.stop=0x13fff0;self.c=0x500000;self.buffer=0x600000;self.bss=0x700000;self.hdr=0x800000
         self.u=Uc(UC_ARCH_ARM64,UC_MODE_ARM)
+        def guard_scs(uc,address,size,user_data):
+            if self.x18_clobbered_at is None and uc.reg_read(self.x18)!=self.scs_sentinel:
+                self.x18_clobbered_at=(address,uc.reg_read(self.x18))
+        self.u.hook_add(UC_HOOK_CODE,guard_scs)
         for address,size in [(0x100000,0x40000),(self.c,0x10000),(self.buffer,0x10000),(self.bss,0x100000),(self.hdr,0x10000),(0x900000,0x10000),(0xffffffc009bc6000,0x1000)]:self.u.mem_map(address,size)
         self.u.mem_write(0x100000,text);self.u.mem_write(0xffffffc009bc6980,struct.pack('<I',100))
         values=[0]*112
@@ -68,9 +85,12 @@ class RuntimeTests(unittest.TestCase):
         if value is not None:self.u.mem_write(self.c+4*index,struct.pack('<I',value))
         return struct.unpack('<I',self.u.mem_read(self.c+4*index,4))[0]
     def call(self,gain=65535):
-        self.word(16,gain);self.u.reg_write(self.sp,0x90ff00);self.u.reg_write(self.lr,self.stop)
+        self.x18_clobbered_at=None
+        self.word(16,gain);self.u.reg_write(self.sp,0x90ff00);self.u.reg_write(self.lr,self.stop);self.u.reg_write(self.x18,self.scs_sentinel)
         for reg,value in zip(self.regs,[self.c,self.buffer,8,40000,24000,1000,3]):self.u.reg_write(reg,value)
         self.u.emu_start(self.pc,self.stop,count=100000)
+        self.assertIsNone(self.x18_clobbered_at,f'x18 Shadow Call Stack clobbered during kernel frame callback: {self.x18_clobbered_at}')
+        self.assertEqual(self.u.reg_read(self.x18),self.scs_sentinel)
         return list(struct.unpack('<11I',self.u.mem_read(self.hdr+200,44)))
     def test_applied_frame_gain_not_next_gain_controls_capabilities(self):
         peak=self.call();self.assertEqual(peak,[v*98303//65535 for v in self.original]);self.assertEqual(self.word(58),1)
